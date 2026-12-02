@@ -1,0 +1,277 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dark Route</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: railway-signboard hero, a ticket-style card for Episode 1, a timetable of episodes, then a follow strip.
+   Single committed look: slate night with sodium-lamp amber. Edit the series name, handle and episode text freely. */
+:root {
+  --bg: #0e1219;
+  --surface: #161c27;
+  --line: #2a3342;
+  --fg: #ebe7df;
+  --muted: #9aa3b2;
+  --amber: #f0a93b;
+  --amber-ink: #1a1204;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* top bar */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
+.bar .mark { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: 0.06em; text-transform: uppercase; }
+.bar nav { display: flex; gap: 20px; }
+.bar nav a { text-decoration: none; font-size: 14px; color: var(--muted); }
+.bar nav a:hover { color: var(--fg); }
+
+/* hero */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background:
+    linear-gradient(180deg, rgba(240,169,59,0.07), transparent 60%),
+    var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner { padding-block: 56px 72px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; }
+.hero h1 {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(72px, 15vw, 168px);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.hero h1 span { color: var(--amber); display: block; }
+.hero p.lede { max-width: 46ch; margin: 24px 0 0; font-size: 18px; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-block; padding: 12px 20px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none;
+  border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; font-family: inherit;
+}
+.btn.primary { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
+.btn:hover { border-color: var(--amber); }
+
+/* ticket */
+.ticket {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  position: relative;
+  min-width: 0;
+}
+.ticket-top { padding: 20px 22px; border-bottom: 2px dashed var(--line); }
+.ticket-top h2 { margin: 6px 0 0; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; }
+.ticket-body { padding: 18px 22px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.ticket-body dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.ticket-body dd { margin: 2px 0 0; font-weight: 500; }
+.ticket::before, .ticket::after {
+  content: ""; position: absolute; top: 108px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.ticket::before { left: -10px; }
+.ticket::after { right: -10px; }
+
+/* sections */
+section { padding-block: 72px; }
+h2.sec { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(36px, 6vw, 56px); line-height: 1; text-transform: uppercase; text-wrap: balance; }
+
+/* timetable */
+.timetable { margin-top: 32px; border-top: 1px solid var(--line); }
+.row {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 16px 24px; align-items: baseline;
+  padding: 22px 0; border-bottom: 1px solid var(--line);
+}
+.row .ep { font-family: var(--mono); font-size: 14px; color: var(--amber); }
+.row h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.row p { margin: 4px 0 0; color: var(--muted); max-width: 56ch; }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap; }
+.tag.live { color: var(--amber); border-color: var(--amber); }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; border-top: 1px solid var(--line); }
+.about p { margin: 16px 0 0; color: var(--muted); max-width: 52ch; }
+.facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; align-self: start; }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts li span:first-child { color: var(--muted); }
+.facts li span:last-child { font-weight: 500; text-align: right; }
+
+/* follow */
+.follow { background: var(--surface); border-block: 1px solid var(--line); }
+.follow-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.handle { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.handle code { font-family: var(--mono); font-size: 18px; padding: 10px 16px; border: 1px dashed var(--line); border-radius: 4px; user-select: all; }
+
+footer { padding-block: 32px max(32px, env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 760px) {
+  .hero-inner, .about, .follow-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-inner { padding-block: 40px 56px; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row .ep { grid-column: 1 / -1; }
+  section { padding-block: 56px; }
+  .bar nav { gap: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: border-color 0.15s ease, transform 0.15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <span class="mark">Dark Route</span>
+      <nav aria-label="Sections">
+        <a href="#episodes">Episodes</a>
+        <a href="#about">About</a>
+        <a href="#follow">Follow</a>
+      </nav>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <span class="label">Short film series · Instagram</span>
+        <h1>Dark <span>Route</span></h1>
+        <p class="lede">Ek hacker ki kahani, andar se. Har episode ek chhota safar, aur har safar mein ek raaz jo pehle se zyada gehra hai.</p>
+        <div class="cta">
+          <a class="btn primary" href="#follow">Follow karo</a>
+          <a class="btn" href="#episodes">Episodes dekho</a>
+        </div>
+      </div>
+      <aside class="ticket" aria-label="Episode 1 ticket">
+        <div class="ticket-top">
+          <span class="label">Now boarding</span>
+          <h2>Episode 01</h2>
+        </div>
+        <dl class="ticket-body">
+          <div><dt>Destination</dt><dd>IGNTU, Amarkantak</dd></div>
+          <div><dt>Mode</dt><dd>Train</dd></div>
+          <div><dt>Format</dt><dd>Instagram Reel</dd></div>
+          <div><dt>Genre</dt><dd>Thriller</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="episodes">
+    <div class="wrap">
+      <span class="label">Timetable</span>
+      <h2 class="sec">Episodes</h2>
+      <div class="timetable">
+        <article class="row">
+          <span class="ep">EP 01</span>
+          <div>
+            <h3>Amarkantak ki train</h3>
+            <p>Safar shuru hota hai. Ek ladka IGNTU ki taraf nikla hai, aur uske saath wo sab jo wo chhupa raha hai.</p>
+          </div>
+          <span class="tag live">Chal raha hai</span>
+        </article>
+        <article class="row">
+          <span class="ep">EP 02</span>
+          <div>
+            <h3>Jaldi aa raha hai</h3>
+            <p>Agla station, agla mod. Naam aur date yahan update karo.</p>
+          </div>
+          <span class="tag">Coming soon</span>
+        </article>
+        <article class="row">
+          <span class="ep">EP 03</span>
+          <div>
+            <h3>Abhi lock hai</h3>
+            <p>Kahani aage badhegi. Notification on rakho taaki miss na ho.</p>
+          </div>
+          <span class="tag">Locked</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about" style="padding-top:72px">
+      <div>
+        <span class="label">Creator</span>
+        <h2 class="sec">Ek banda, ek camera, poori series</h2>
+        <p>Ye series akele likhi, shoot ki aur edit ki jaa rahi hai. Har episode ek chhoti film ki tarah banta hai, taaki 60 second mein poori kahani mehsoos ho.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Style</span><span>Hacker thriller</span></li>
+        <li><span>Platform</span><span>Instagram</span></li>
+        <li><span>Episode 1</span><span>Train se Amarkantak</span></li>
+        <li><span>Language</span><span>Hindi</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="follow" class="follow">
+    <div class="wrap follow-inner">
+      <div>
+        <span class="label">Follow</span>
+        <h2 class="sec">Agla episode miss mat karo</h2>
+      </div>
+      <div class="handle">
+        <code id="handle">@yourhandle</code>
+        <button class="btn primary" id="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Dark Route · Short film series</span>
+    <span>Har episode ek naya raasta.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy");
+  var el = document.getElementById("handle");
+  btn.addEventListener("click", function () {
+    var text = el.textContent;
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected"; setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
